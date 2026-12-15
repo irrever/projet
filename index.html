@@ -34,12 +34,20 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .back{display:inline-block;font-size:15px;color:#185FA5;text-decoration:none;margin-bottom:14px;padding:4px 0}
 .section{font-size:13px;color:#5E5E5E;margin-top:16px;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.02em}
 .field{font-size:15px;margin:2px 0 8px;word-break:break-word}
+.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tools button,.box button{font:inherit;font-size:14px;border:0.5px solid #b3b3b3;border-radius:8px;padding:8px 12px;background:#fff;color:#2c2c2c;cursor:pointer}
+.box{border:0.5px solid #b3b3b3;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
+.box textarea{width:100%;min-height:220px;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;font-size:12px;border:0.5px solid #b3b3b3;border-radius:8px;padding:8px;color:#2c2c2c;background:#fff}
+.box .copied{font-size:13px;color:#27500A;margin-left:8px}
 </style>
 </head>
 <body>
 <div id="home">
   <h1>Projet</h1>
   <div class="sub" id="updated">Chargement…</div>
+  <div class="tools"><button id="rawBtn">Données brutes</button><button id="csvBtn">Exporter</button></div>
+  <div id="rawBox" class="box" hidden><textarea id="rawText" readonly></textarea><button id="rawCopy">Copier</button><span class="copied" id="rawMsg"></span></div>
+  <div id="csvBox" class="box" hidden><div class="meta">Copiez ce texte pour le transférer dans un tableur ou l'envoyer pour mise à jour.</div><textarea id="csvText" readonly></textarea><button id="csvCopy">Copier</button><span class="copied" id="csvMsg"></span></div>
   <div id="list"></div>
 </div>
 <div id="detail" hidden></div>
@@ -154,6 +162,32 @@ function route(){
   if(p){showDetail(p);}else{showList();}
 }
 window.addEventListener('hashchange',route);
+
+var COLS=['nom','type','client','statut','avancement','prochaine','supabase','repos','notes'];
+function csvCell(v){v=v==null?'':String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toCsv(){
+  var rows=[COLS.join(',')];
+  projets.forEach(function(p){rows.push(COLS.map(function(c){return csvCell(c==='repos'?(p.repos||[]).join(' ; '):p[c]);}).join(','));});
+  return rows.join('\n');
+}
+function copyText(text,btn,msg){
+  function done(){msg.textContent='Copié';setTimeout(function(){msg.textContent='';},1500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.append(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='Copie impossible, sélectionnez le texte';}ta.remove();}
+}
+document.getElementById('rawBtn').onclick=function(){
+  var box=document.getElementById('rawBox');box.hidden=!box.hidden;
+  document.getElementById('rawText').value=JSON.stringify(projets,null,2);
+  document.getElementById('csvBox').hidden=true;
+};
+document.getElementById('csvBtn').onclick=function(){
+  var box=document.getElementById('csvBox');box.hidden=!box.hidden;
+  document.getElementById('csvText').value=toCsv();
+  document.getElementById('rawBox').hidden=true;
+};
+document.getElementById('rawCopy').onclick=function(){copyText(document.getElementById('rawText').value,this,document.getElementById('rawMsg'));};
+document.getElementById('csvCopy').onclick=function(){copyText(document.getElementById('csvText').value,this,document.getElementById('csvMsg'));};
 
 var projetsP=fetch('data/projets.json').then(function(r){return r.json();});
 var ghP=fetch('data/github.json').then(function(r){return r.ok?r.json():{repos:[]};}).catch(function(){return {repos:[]};});

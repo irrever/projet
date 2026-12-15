@@ -1,10 +1,117 @@
 [
-  {"id": "chat-kdo", "nom": "chat-kdo", "icone": "icones/chat-kdo.png", "type": "", "statut": "En pause", "avancement": 100, "prochaine": "Décider de la mise en ligne réelle.", "supabase": "", "repos": [], "notes": "Prête. Version commerciale de l'application de paiement lié aux cartes cadeaux. Le vrai projet est derrière."},
-  {"id": "c-kdo", "nom": "c.kdo", "icone": "icones/c-kdo.svg", "type": "", "statut": "En développement", "avancement": 0, "prochaine": "", "supabase": "", "repos": ["c-kdo-ios"], "notes": ""},
-  {"id": "cse-cerp", "nom": "CSE CERP", "icone": "icones/cse-cerp.png", "type": "Professionnel", "statut": "En pause", "avancement": 90, "prochaine": "Mise en route de l'application et accords de l'entreprise", "supabase": "", "repos": ["cse-cerp"], "notes": "Projet finalisé avec une entreprise."},
-  {"id": "pli-scelle", "nom": "PLI Scellé", "icone": "icones/pli-scelle.png", "type": "", "statut": "Relecture", "avancement": 99, "prochaine": "Recevoir l'attestation gouvernementale, puis mettre en ligne en un clic.", "supabase": "", "repos": ["pli-scelle", "pli-scelle-ios"], "notes": "Validée par l'App Store, prête à publier."},
-  {"id": "seven-oils", "nom": "Seven Oils", "icone": "icones/seven-oils.svg", "type": "", "statut": "En développement", "avancement": 0, "prochaine": "", "supabase": "", "repos": [], "notes": "Traduction allemande en cours"},
-  {"id": "le-dernier-mot", "nom": "Le dernier mot", "icone": "icones/le-dernier-mot.svg", "type": "", "statut": "En développement", "avancement": 0, "prochaine": "", "supabase": "", "repos": [], "notes": ""},
-  {"id": "lotofoot", "nom": "Lotofoot", "icone": "icones/lotofoot.svg", "type": "Personnel", "statut": "En développement", "avancement": 0, "prochaine": "", "supabase": "", "repos": ["lotofoot"], "notes": "Projet personnel, testé pour voir ce que ça donne."},
-  {"id": "quinte-pronostics", "nom": "Quinte pronostics", "icone": "icones/quinte-pronostics.svg", "type": "Personnel", "statut": "En développement", "avancement": 0, "prochaine": "", "supabase": "", "repos": ["quinte-pronostics"], "notes": "Projet personnel, analysé et testé pour voir ce que ça donne."}
+  {
+    "id": "chat-kdo",
+    "nom": "chat-kdo",
+    "icone": "icones/chat-kdo.png",
+    "type": "",
+    "client": "",
+    "statut": "En pause",
+    "avancement": 100,
+    "prochaine": "Décider de la mise en ligne réelle.",
+    "supabase": "",
+    "repos": [],
+    "notes": "Prête. Version commerciale de l'application de paiement lié aux cartes cadeaux. La mise en ligne réelle reste à décider : le vrai projet est derrière."
+  },
+  {
+    "id": "c-kdo",
+    "nom": "c.kdo",
+    "icone": "icones/c-kdo.svg",
+    "type": "",
+    "client": "",
+    "statut": "En développement",
+    "avancement": 0,
+    "prochaine": "",
+    "supabase": "",
+    "repos": [
+      "c-kdo-ios"
+    ],
+    "notes": "À compléter"
+  },
+  {
+    "id": "cse-cerp",
+    "nom": "CSE CERP",
+    "icone": "icones/cse-cerp.png",
+    "type": "Professionnel",
+    "client": "",
+    "statut": "En pause",
+    "avancement": 90,
+    "prochaine": "Mise en route de l'application et accords de l'entreprise",
+    "supabase": "",
+    "repos": [
+      "cse-cerp"
+    ],
+    "notes": "Projet finalisé avec une entreprise. Utilisée sur le téléphone comme une application."
+  },
+  {
+    "id": "pli-scelle",
+    "nom": "PLI Scellé",
+    "icone": "icones/pli-scelle.png",
+    "type": "",
+    "client": "",
+    "statut": "Relecture",
+    "avancement": 99,
+    "prochaine": "Recevoir l'attestation gouvernementale, puis mettre en ligne en un clic (app validée, prête à publier).",
+    "supabase": "",
+    "repos": [
+      "pli-scelle",
+      "pli-scelle-ios"
+    ],
+    "notes": "Sur l'App Store, pas encore ouverte au public. Utilisée sur le téléphone comme une application."
+  },
+  {
+    "id": "seven-oils",
+    "nom": "Seven Oils",
+    "icone": "icones/seven-oils.svg",
+    "type": "",
+    "client": "",
+    "statut": "En développement",
+    "avancement": 0,
+    "prochaine": "",
+    "supabase": "",
+    "repos": [],
+    "notes": "Traduction allemande en cours"
+  },
+  {
+    "id": "le-dernier-mot",
+    "nom": "Le dernier mot",
+    "icone": "icones/le-dernier-mot.svg",
+    "type": "",
+    "client": "",
+    "statut": "En développement",
+    "avancement": 0,
+    "prochaine": "",
+    "supabase": "",
+    "repos": [],
+    "notes": "À compléter"
+  },
+  {
+    "id": "lotofoot",
+    "nom": "Lotofoot",
+    "icone": "icones/lotofoot.svg",
+    "type": "Personnel",
+    "client": "",
+    "statut": "En développement",
+    "avancement": 0,
+    "prochaine": "",
+    "supabase": "",
+    "repos": [
+      "lotofoot"
+    ],
+    "notes": "Projet personnel, testé pour voir ce que ça donne."
+  },
+  {
+    "id": "quinte-pronostics",
+    "nom": "Quinte pronostics",
+    "icone": "icones/quinte-pronostics.svg",
+    "type": "Personnel",
+    "client": "",
+    "statut": "En développement",
+    "avancement": 0,
+    "prochaine": "",
+    "supabase": "",
+    "repos": [
+      "quinte-pronostics"
+    ],
+    "notes": "Projet personnel, analysé et testé pour voir ce que ça donne."
+  }
 ]
