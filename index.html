@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Projet</title>
-<meta name="description" content="Suivi de mes projets : statut, avancement, prochaine étape et dernier commit GitHub.">
+<meta name="description" content="Suivi de mes projets : statut, avancement, prochaine étape, dépôts GitHub et derniers commits.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#185FA5">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,25 +14,35 @@
 body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom));color:#2c2c2c;background:#fafafa}
 h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .sub{font-size:12px;color:#5E5E5E;margin-bottom:16px}
-.card{border:0.5px solid #b3b3b3;border-radius:12px;padding:14px;margin-bottom:10px;background:#fff}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card{border:0.5px solid #b3b3b3;border-radius:12px;padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.headL{display:flex;gap:12px;align-items:center;min-width:0}
+.icon{width:44px;height:44px;flex:0 0 auto;border-radius:10px}
+.icon.big{width:72px;height:72px;border-radius:16px}
 .name{font-size:16px;font-weight:500}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
+.big .name,.detailName{font-size:20px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pill{font-size:12px;padding:2px 10px;border-radius:999px;background:#E6F1FB;color:#0C447C;white-space:nowrap}
 .pill.type{background:#EEEDFE;color:#3C3489}
-.track{height:6px;border-radius:3px;background:#EFEFEF;margin:10px 0 6px}
+.track{height:6px;border-radius:3px;background:#EFEFEF;margin:12px 0 6px}
 .fill{height:6px;border-radius:3px;background:#378ADD}
 .meta{font-size:13px;color:#5E5E5E;margin-top:4px;word-break:break-word}
-.repo{font-size:13px;margin-top:8px;padding-top:8px;border-top:0.5px solid #E5E5E5}
+.repo{font-size:13px;margin-top:10px;padding-top:10px;border-top:0.5px solid #E5E5E5;word-break:break-word}
 .repo a{color:#185FA5}
 .muted{color:#878787}
 .empty{font-size:14px;color:#5E5E5E}
+.back{display:inline-block;font-size:15px;color:#185FA5;text-decoration:none;margin-bottom:14px;padding:4px 0}
+.section{font-size:13px;color:#5E5E5E;margin-top:16px;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.02em}
+.field{font-size:15px;margin:2px 0 8px;word-break:break-word}
 </style>
 </head>
 <body>
-<h1>Projet</h1>
-<div class="sub" id="updated">Chargement…</div>
-<div id="list"></div>
+<div id="home">
+  <h1>Projet</h1>
+  <div class="sub" id="updated">Chargement…</div>
+  <div id="list"></div>
+</div>
+<div id="detail" hidden></div>
 <script>
 (function(){
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
@@ -41,55 +51,119 @@ function fmtDate(s){
   var d=new Date(s);
   return isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
 }
-function repoLine(name,entry){
-  var line=el('div','repo');
-  var label=el('span','',name+' : ');
-  line.append(label);
-  if(!entry){line.append(el('span','muted','pas encore de données'));return line;}
-  if(!entry.ok){
-    line.append(el('span','muted','dépôt privé ou introuvable (données non disponibles)'));
-    return line;
-  }
-  line.append(el('span','', fmtDate(entry.date)+' · '+entry.message));
-  if(entry.url&&entry.url.indexOf('https://')===0){
-    var a=el('a','', ' voir le commit');
-    a.href=entry.url;a.target='_blank';a.rel='noopener';
-    line.append(a);
-  }
-  return line;
+var projets=[], gh={repos:[]}, byRepo={};
+var home=document.getElementById('home'), detail=document.getElementById('detail');
+var list=document.getElementById('list');
+
+function iconImg(p,cls){
+  var img=el('img',cls||'icon');
+  img.src=p.icone||'';
+  img.alt='';
+  return img;
 }
-function render(projets,gh){
-  var list=document.getElementById('list');
+function repoLink(name){
+  var a=el('a','',name);
+  a.href='https://github.com/irrever/'+encodeURIComponent(name);
+  a.target='_blank';a.rel='noopener';
+  a.onclick=function(ev){ev.stopPropagation();};
+  return a;
+}
+function repoBlock(name){
+  var box=el('div','repo');
+  box.append(repoLink(name));
+  var e=byRepo[name];
+  if(!e){box.append(el('div','muted','Données non disponibles pour le moment'));return box;}
+  if(!e.ok){box.append(el('div','muted','Dépôt privé : dernier commit non affiché'));return box;}
+  box.append(el('div','meta',fmtDate(e.date)+' · '+e.message));
+  if(e.url&&e.url.indexOf('https://')===0){
+    var v=el('a','','Voir le commit');
+    v.href=e.url;v.target='_blank';v.rel='noopener';
+    v.onclick=function(ev){ev.stopPropagation();};
+    v.style.fontSize='13px';
+    box.append(v);
+  }
+  return box;
+}
+function showList(){
+  detail.hidden=true;home.hidden=false;
+  window.scrollTo(0,0);
+}
+function showDetail(p){
+  home.hidden=true;detail.hidden=false;detail.textContent='';
+  window.scrollTo(0,0);
+  var back=el('a','back','← Retour à la liste');
+  back.href='#';
+  detail.append(back);
+  var head=el('div','headL');
+  head.append(iconImg(p,'icon big'));
+  var t=el('div','');
+  t.append(el('div','name detailName',p.nom||'Sans nom'));
+  var pills=el('div','pills');
+  pills.style.justifyContent='flex-start';
+  pills.style.marginTop='6px';
+  if(p.type)pills.append(el('span','pill type',p.type));
+  pills.append(el('span','pill',p.statut||'Idée'));
+  t.append(pills);
+  head.append(t);
+  detail.append(head);
+  var tr=el('div','track');
+  var f=el('div','fill');f.style.width=pct(p.avancement)+'%';
+  tr.append(f);
+  detail.append(tr);
+  detail.append(el('div','meta',pct(p.avancement)+' % d\'avancement'));
+  if(p.prochaine){detail.append(el('div','section','Prochaine étape'));detail.append(el('div','field',p.prochaine));}
+  if(p.notes){detail.append(el('div','section','Notes'));detail.append(el('div','field',p.notes));}
+  if(p.supabase){detail.append(el('div','section','Base de données (Supabase)'));detail.append(el('div','field',p.supabase));}
+  if(p.maintenance){detail.append(el('div','section','Maintenance demandée'));detail.append(el('div','field',p.maintenance));}
+  detail.append(el('div','section','Dépôts GitHub'));
+  if(!(p.repos||[]).length)detail.append(el('div','muted','Aucun dépôt lié pour l\'instant.'));
+  (p.repos||[]).forEach(function(r){detail.append(repoBlock(r));});
+  var upd=el('div','meta',gh.updated?('Données GitHub mises à jour le '+new Date(gh.updated).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'');
+  upd.style.marginTop='18px';
+  detail.append(upd);
+}
+function card(p){
+  var c=el('div','card');
+  c.onclick=function(){location.hash=p.id;};
+  var head=el('div','head');
+  var left=el('div','headL');
+  left.append(iconImg(p,'icon'));
+  left.append(el('div','name',p.nom||'Sans nom'));
+  head.append(left);
+  var pills=el('div','pills');
+  if(p.type)pills.append(el('span','pill type',p.type));
+  pills.append(el('span','pill',p.statut||'Idée'));
+  head.append(pills);
+  c.append(head);
+  var tr=el('div','track');
+  var f=el('div','fill');f.style.width=pct(p.avancement)+'%';
+  tr.append(f);
+  c.append(tr);
+  c.append(el('div','meta',pct(p.avancement)+' %'+(p.prochaine?' · Prochaine étape : '+p.prochaine:'')));
+  (p.repos||[]).forEach(function(r){c.append(repoBlock(r));});
+  return c;
+}
+function renderList(){
   list.textContent='';
-  var byRepo={};
-  (gh.repos||[]).forEach(function(r){byRepo[r.repo]=r;});
-  projets.filter(function(p){return p.statut!=='Transféré';}).forEach(function(p){
-    var c=el('div','card');
-    var row=el('div','row');
-    row.append(el('div','name',p.nom||'Sans nom'));
-    var pills=el('div','pills');
-    if(p.type)pills.append(el('span','pill type',p.type));
-    pills.append(el('span','pill',p.statut||'Idée'));
-    row.append(pills);
-    c.append(row);
-    var tr=el('div','track');
-    var f=el('div','fill');
-    f.style.width=pct(p.avancement)+'%';
-    tr.append(f);
-    c.append(tr);
-    c.append(el('div','meta',pct(p.avancement)+' %'+(p.prochaine?' · Prochaine étape : '+p.prochaine:'')));
-    if(p.notes)c.append(el('div','meta',p.notes));
-    (p.repos||[]).forEach(function(r){c.append(repoLine(r,byRepo[r]));});
-    list.append(c);
-  });
+  projets.filter(function(p){return p.statut!=='Transféré';}).forEach(function(p){list.append(card(p));});
   if(!list.children.length)list.append(el('div','empty','Aucun projet pour l\'instant.'));
 }
+function route(){
+  var id=decodeURIComponent(location.hash.slice(1));
+  var p=projets.find(function(x){return x.id===id;});
+  if(p){showDetail(p);}else{showList();}
+}
+window.addEventListener('hashchange',route);
+
 var projetsP=fetch('data/projets.json').then(function(r){return r.json();});
 var ghP=fetch('data/github.json').then(function(r){return r.ok?r.json():{repos:[]};}).catch(function(){return {repos:[]};});
 Promise.all([projetsP,ghP]).then(function(res){
-  var gh=res[1];
+  projets=res[0];
+  gh=res[1];
+  (gh.repos||[]).forEach(function(r){byRepo[r.repo]=r;});
   document.getElementById('updated').textContent=gh.updated?('Données GitHub mises à jour le '+new Date(gh.updated).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Données GitHub non disponibles';
-  render(res[0],gh);
+  renderList();
+  route();
 }).catch(function(){
   document.getElementById('updated').textContent='Impossible de charger les données.';
 });
