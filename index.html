@@ -34,7 +34,6 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .back{display:inline-block;font-size:15px;color:#185FA5;text-decoration:none;margin-bottom:14px;padding:4px 0}
 .section{font-size:13px;color:#5E5E5E;margin-top:16px;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.02em}
 .field{font-size:15px;margin:2px 0 8px;word-break:break-word}
-.banner{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 14px}
 .tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tools button,.box button{font:inherit;font-size:14px;border:0.5px solid #b3b3b3;border-radius:8px;padding:8px 12px;background:#fff;color:#2c2c2c;cursor:pointer}
 .box{border:0.5px solid #b3b3b3;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
@@ -104,7 +103,6 @@ function showDetail(p){
   var back=el('a','back','← Retour à la liste');
   back.href='#';
   detail.append(back);
-  if(p.banniere){var ban=el('img','banner');ban.src=p.banniere;ban.alt='';detail.append(ban);}
   var head=el('div','headL');
   head.append(iconImg(p,'icon big'));
   var t=el('div','');

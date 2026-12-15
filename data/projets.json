@@ -113,19 +113,5 @@
       "quinte-pronostics"
     ],
     "notes": "Projet personnel, analysé et testé pour voir ce que ça donne."
-  },
-  {
-    "id": "studio-21",
-    "nom": "Studio 21",
-    "icone": "icones/studio-21.png",
-    "banniere": "icones/studio-21-banniere.jpg",
-    "type": "",
-    "client": "",
-    "statut": "En développement",
-    "avancement": 0,
-    "prochaine": "",
-    "supabase": "",
-    "repos": [],
-    "notes": "Application de développement d'applications."
   }
 ]
