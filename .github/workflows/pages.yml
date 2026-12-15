@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/data
-          cp index.html manifest.json _site/
+          cp index.html manifest.json sw.js _site/
           cp data/projets.json _site/data/
           cp -r icones _site/
           : > /tmp/entries.jsonl
