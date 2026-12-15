@@ -1,0 +1,10 @@
+[
+  {"id": "chat-kdo", "nom": "chat-kdo", "type": "", "statut": "En pause", "avancement": 100, "prochaine": "Décider de la mise en ligne réelle.", "repos": [], "notes": "Prête. Version commerciale de l'application de paiement lié aux cartes cadeaux. Le vrai projet est derrière."},
+  {"id": "c-kdo", "nom": "c.kdo", "type": "", "statut": "En développement", "avancement": 0, "prochaine": "", "repos": ["c-kdo-ios"], "notes": ""},
+  {"id": "cse-cerp", "nom": "CSE CERP", "type": "Professionnel", "statut": "En pause", "avancement": 90, "prochaine": "Mise en route de l'application et accords de l'entreprise", "repos": ["cse-cerp"], "notes": "Projet finalisé avec une entreprise."},
+  {"id": "pli-scelle", "nom": "PLI Scellé", "type": "", "statut": "Relecture", "avancement": 99, "prochaine": "Recevoir l'attestation gouvernementale, puis mettre en ligne en un clic.", "repos": ["pli-scelle", "pli-scelle-ios"], "notes": "Validée par l'App Store, prête à publier."},
+  {"id": "seven-oils", "nom": "Seven Oils", "type": "", "statut": "En développement", "avancement": 0, "prochaine": "", "repos": [], "notes": "Traduction allemande en cours"},
+  {"id": "le-dernier-mot", "nom": "Le dernier mot", "type": "", "statut": "En développement", "avancement": 0, "prochaine": "", "repos": [], "notes": ""},
+  {"id": "lotofoot", "nom": "Lotofoot", "type": "Personnel", "statut": "En développement", "avancement": 0, "prochaine": "", "repos": ["lotofoot"], "notes": "Projet personnel, testé pour voir ce que ça donne."},
+  {"id": "quinte-pronostics", "nom": "Quinte pronostics", "type": "Personnel", "statut": "En développement", "avancement": 0, "prochaine": "", "repos": ["quinte-pronostics"], "notes": "Projet personnel, analysé et testé pour voir ce que ça donne."}
+]

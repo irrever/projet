@@ -1,0 +1,64 @@
+name: Mise à jour et déploiement
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Préparer le site et lire les dépôts GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site/data
+          cp index.html manifest.json _site/
+          cp data/projets.json _site/data/
+          : > /tmp/entries.jsonl
+          for r in $(jq -r '.[].repos[]' data/projets.json | sort -u); do
+            code=$(curl -s -o /tmp/resp.json -w '%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/irrever/$r/commits?per_page=1" || echo 000)
+            if [ "$code" = "200" ]; then
+              jq -c --arg r "$r" '{repo:$r, ok:true, date:.[0].commit.committer.date, message:(.[0].commit.message|split("\n")[0]), url:.[0].html_url}' /tmp/resp.json >> /tmp/entries.jsonl
+            else
+              jq -cn --arg r "$r" --arg c "$code" '{repo:$r, ok:false, status:$c}' >> /tmp/entries.jsonl
+            fi
+          done
+          jq -s --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{updated:$now, repos:.}' /tmp/entries.jsonl > _site/data/github.json
+          cat _site/data/github.json
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

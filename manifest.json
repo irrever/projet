@@ -1,0 +1,10 @@
+{
+  "name": "Projet",
+  "short_name": "Projet",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#185FA5"
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projet</title>
+<meta name="description" content="Suivi de mes projets : statut, avancement, prochaine étape et dernier commit GitHub.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#185FA5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Projet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom));color:#2c2c2c;background:#fafafa}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+.sub{font-size:12px;color:#5E5E5E;margin-bottom:16px}
+.card{border:0.5px solid #b3b3b3;border-radius:12px;padding:14px;margin-bottom:10px;background:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.name{font-size:16px;font-weight:500}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;padding:2px 10px;border-radius:999px;background:#E6F1FB;color:#0C447C;white-space:nowrap}
+.pill.type{background:#EEEDFE;color:#3C3489}
+.track{height:6px;border-radius:3px;background:#EFEFEF;margin:10px 0 6px}
+.fill{height:6px;border-radius:3px;background:#378ADD}
+.meta{font-size:13px;color:#5E5E5E;margin-top:4px;word-break:break-word}
+.repo{font-size:13px;margin-top:8px;padding-top:8px;border-top:0.5px solid #E5E5E5}
+.repo a{color:#185FA5}
+.muted{color:#878787}
+.empty{font-size:14px;color:#5E5E5E}
+</style>
+</head>
+<body>
+<h1>Projet</h1>
+<div class="sub" id="updated">Chargement…</div>
+<div id="list"></div>
+<script>
+(function(){
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+function pct(v){var n=Number(v);return isNaN(n)?0:Math.max(0,Math.min(100,n));}
+function fmtDate(s){
+  var d=new Date(s);
+  return isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+}
+function repoLine(name,entry){
+  var line=el('div','repo');
+  var label=el('span','',name+' : ');
+  line.append(label);
+  if(!entry){line.append(el('span','muted','pas encore de données'));return line;}
+  if(!entry.ok){
+    line.append(el('span','muted','dépôt privé ou introuvable (données non disponibles)'));
+    return line;
+  }
+  line.append(el('span','', fmtDate(entry.date)+' · '+entry.message));
+  if(entry.url&&entry.url.indexOf('https://')===0){
+    var a=el('a','', ' voir le commit');
+    a.href=entry.url;a.target='_blank';a.rel='noopener';
+    line.append(a);
+  }
+  return line;
+}
+function render(projets,gh){
+  var list=document.getElementById('list');
+  list.textContent='';
+  var byRepo={};
+  (gh.repos||[]).forEach(function(r){byRepo[r.repo]=r;});
+  projets.filter(function(p){return p.statut!=='Transféré';}).forEach(function(p){
+    var c=el('div','card');
+    var row=el('div','row');
+    row.append(el('div','name',p.nom||'Sans nom'));
+    var pills=el('div','pills');
+    if(p.type)pills.append(el('span','pill type',p.type));
+    pills.append(el('span','pill',p.statut||'Idée'));
+    row.append(pills);
+    c.append(row);
+    var tr=el('div','track');
+    var f=el('div','fill');
+    f.style.width=pct(p.avancement)+'%';
+    tr.append(f);
+    c.append(tr);
+    c.append(el('div','meta',pct(p.avancement)+' %'+(p.prochaine?' · Prochaine étape : '+p.prochaine:'')));
+    if(p.notes)c.append(el('div','meta',p.notes));
+    (p.repos||[]).forEach(function(r){c.append(repoLine(r,byRepo[r]));});
+    list.append(c);
+  });
+  if(!list.children.length)list.append(el('div','empty','Aucun projet pour l\'instant.'));
+}
+var projetsP=fetch('data/projets.json').then(function(r){return r.json();});
+var ghP=fetch('data/github.json').then(function(r){return r.ok?r.json():{repos:[]};}).catch(function(){return {repos:[]};});
+Promise.all([projetsP,ghP]).then(function(res){
+  var gh=res[1];
+  document.getElementById('updated').textContent=gh.updated?('Données GitHub mises à jour le '+new Date(gh.updated).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Données GitHub non disponibles';
+  render(res[0],gh);
+}).catch(function(){
+  document.getElementById('updated').textContent='Impossible de charger les données.';
+});
+})();
+</script>
+</body>
+</html>
