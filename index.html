@@ -39,6 +39,7 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .box{border:0.5px solid #b3b3b3;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
 .box textarea{width:100%;min-height:220px;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;font-size:12px;border:0.5px solid #b3b3b3;border-radius:8px;padding:8px;color:#2c2c2c;background:#fff}
 .box .copied{font-size:13px;color:#27500A;margin-left:8px}
+#detail button{font:inherit;font-size:14px;border:0.5px solid #b3b3b3;border-radius:8px;padding:8px 12px;background:#fff;color:#2c2c2c;cursor:pointer;margin-top:14px}
 </style>
 </head>
 <body>
@@ -129,6 +130,15 @@ function showDetail(p){
   var upd=el('div','meta',gh.updated?('Données GitHub mises à jour le '+new Date(gh.updated).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'');
   upd.style.marginTop='18px';
   detail.append(upd);
+  var exBtn=el('button','','Exporter ce projet');
+  var exBox=el('div','box');exBox.hidden=true;
+  var exTa=el('textarea','');exTa.readOnly=true;exTa.style.minHeight='160px';
+  var exCp=el('button','','Copier');
+  var exMsg=el('span','copied');
+  exBtn.onclick=function(){exTa.value=toCsv([p]);exBox.hidden=!exBox.hidden;};
+  exCp.onclick=function(){copyText(exTa.value,exCp,exMsg);};
+  exBox.append(exTa,exCp,exMsg);
+  detail.append(exBtn,exBox);
 }
 function card(p){
   var c=el('div','card');
@@ -165,9 +175,9 @@ window.addEventListener('hashchange',route);
 
 var COLS=['nom','type','client','statut','avancement','prochaine','supabase','repos','notes'];
 function csvCell(v){v=v==null?'':String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
-function toCsv(){
+function toCsv(list){
   var rows=[COLS.join(',')];
-  projets.forEach(function(p){rows.push(COLS.map(function(c){return csvCell(c==='repos'?(p.repos||[]).join(' ; '):p[c]);}).join(','));});
+  list.forEach(function(p){rows.push(COLS.map(function(c){return csvCell(c==='repos'?(p.repos||[]).join(' ; '):p[c]);}).join(','));});
   return rows.join('\n');
 }
 function copyText(text,btn,msg){
@@ -183,7 +193,7 @@ document.getElementById('rawBtn').onclick=function(){
 };
 document.getElementById('csvBtn').onclick=function(){
   var box=document.getElementById('csvBox');box.hidden=!box.hidden;
-  document.getElementById('csvText').value=toCsv();
+  document.getElementById('csvText').value=toCsv(projets);
   document.getElementById('rawBox').hidden=true;
 };
 document.getElementById('rawCopy').onclick=function(){copyText(document.getElementById('rawText').value,this,document.getElementById('rawMsg'));};
