@@ -39,7 +39,7 @@
     "icone": "icones/cse-cerp.png",
     "type": "Professionnel",
     "client": "",
-    "statut": "En pause",
+    "statut": "En développement",
     "avancement": 90,
     "prochaine": "Mise en route de l'application et accords de l'entreprise",
     "supabase": "",
@@ -47,7 +47,16 @@
       "cse-cerp"
     ],
     "notes": "Projet finalisé avec une entreprise. Utilisée sur le téléphone comme une application.",
-    "journal": []
+    "journal": [
+      {
+        "date": "2026-12-16T09:04:33.643Z",
+        "texte": "En attente de la liste du personnel"
+      },
+      {
+        "date": "2026-12-16T09:01:20.043Z",
+        "texte": "En attente de la liste du personnel"
+      }
+    ]
   },
   {
     "id": "pli-scelle",
@@ -84,10 +93,10 @@
     "id": "le-dernier-mot",
     "nom": "Le dernier mot",
     "icone": "icones/le-dernier-mot.svg",
-    "type": "",
-    "client": "",
-    "statut": "En développement",
-    "avancement": 0,
+    "type": "Professionnel",
+    "client": "amazone",
+    "statut": "En ligne",
+    "avancement": 100,
     "prochaine": "",
     "supabase": "",
     "repos": [],
