@@ -35,6 +35,11 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .back{display:inline-block;font-size:15px;color:#185FA5;text-decoration:none;margin-bottom:14px;padding:4px 0}
 .section{font-size:13px;color:#5E5E5E;margin-top:16px;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.02em}
 .field{font-size:15px;margin:2px 0 8px;word-break:break-word}
+.opens{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.openbtn{display:inline-block;padding:8px 12px;border:0.5px solid #b3b3b3;border-radius:8px;background:#fff;color:#185FA5;text-decoration:none;font-size:14px}
+.note{margin:0 0 12px;padding:10px 0;border-bottom:0.5px solid #E5E5E5}
+.note .when{font-size:12px;color:#878787;margin-bottom:2px}
+.note .who{font-size:14px;font-weight:500;color:#185FA5;text-decoration:none}
 .tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tools button,.box button{font:inherit;font-size:14px;border:0.5px solid #b3b3b3;border-radius:8px;padding:8px 12px;background:#fff;color:#2c2c2c;cursor:pointer}
 .box{border:0.5px solid #b3b3b3;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
@@ -47,9 +52,10 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 <div id="home">
   <h1>Projet</h1>
   <div class="sub" id="updated">Chargement…</div>
-  <div class="tools"><button id="rawBtn">Données brutes</button><button id="csvBtn">Exporter</button></div>
+  <div class="tools"><button id="allBtn">Toutes les notes</button><button id="rawBtn">Données brutes</button><button id="csvBtn">Exporter</button></div>
   <div id="rawBox" class="box" hidden><textarea id="rawText" readonly></textarea><button id="rawCopy">Copier</button><span class="copied" id="rawMsg"></span></div>
   <div id="csvBox" class="box" hidden><div class="meta">Copiez ce texte pour le transférer dans un tableur ou l'envoyer pour mise à jour.</div><textarea id="csvText" readonly></textarea><button id="csvCopy">Copier</button><span class="copied" id="csvMsg"></span></div>
+  <div id="allNotes" hidden></div>
   <div id="list"></div>
 </div>
 <div id="detail" hidden></div>
@@ -57,6 +63,10 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 (function(){
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
 function pct(v){var n=Number(v);return isNaN(n)?0:Math.max(0,Math.min(100,n));}
+function fmtStamp(s){
+  var d=new Date(s);
+  return isNaN(d)?'':d.toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
 function fmtDate(s){
   var d=new Date(s);
   return isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
@@ -116,6 +126,16 @@ function showDetail(p){
   t.append(pills);
   head.append(t);
   detail.append(head);
+  if((p.repos||[]).length){
+    var opens=el('div','opens');
+    p.repos.forEach(function(r){
+      var a=el('a','openbtn','Ouvrir '+r+' ↗');
+      a.href='https://github.com/irrever/'+encodeURIComponent(r);
+      a.target='_blank';a.rel='noopener';
+      opens.append(a);
+    });
+    detail.append(opens);
+  }
   var tr=el('div','track');
   var f=el('div','fill');f.style.width=pct(p.avancement)+'%';
   tr.append(f);
@@ -123,6 +143,15 @@ function showDetail(p){
   detail.append(el('div','meta',pct(p.avancement)+' % d\'avancement'));
   if(p.prochaine){detail.append(el('div','section','Prochaine étape'));detail.append(el('div','field',p.prochaine));}
   if(p.notes){detail.append(el('div','section','Notes'));detail.append(el('div','field',p.notes));}
+  if((p.journal||[]).length){
+    detail.append(el('div','section','Journal de notes'));
+    p.journal.slice().sort(function(a,b){return a.date<b.date?1:-1;}).forEach(function(n){
+      var row=el('div','note');
+      row.append(el('div','when',fmtStamp(n.date)));
+      row.append(el('div','field',n.texte));
+      detail.append(row);
+    });
+  }
   if(p.supabase){detail.append(el('div','section','Base de données (Supabase)'));detail.append(el('div','field',p.supabase));}
   if(p.maintenance){detail.append(el('div','section','Maintenance demandée'));detail.append(el('div','field',p.maintenance));}
   detail.append(el('div','section','Dépôts GitHub'));
@@ -173,6 +202,33 @@ function route(){
   if(p){showDetail(p);}else{showList();}
 }
 window.addEventListener('hashchange',route);
+
+var allOpen=false;
+function renderAll(){
+  var box=document.getElementById('allNotes');
+  box.textContent='';
+  var all=[];
+  projets.forEach(function(p){
+    (p.journal||[]).forEach(function(n){all.push({id:p.id,nom:p.nom||'Sans nom',date:n.date,texte:n.texte});});
+  });
+  all.sort(function(a,b){return a.date<b.date?1:-1;});
+  box.append(el('div','section','Toutes les notes'));
+  if(!all.length){box.append(el('div','empty','Aucune note pour l\'instant.'));return;}
+  all.forEach(function(n){
+    var row=el('div','note');
+    var who=el('a','who',n.nom);
+    who.href='#'+n.id;
+    row.append(who);
+    row.append(el('div','when',fmtStamp(n.date)));
+    row.append(el('div','field',n.texte));
+    box.append(row);
+  });
+}
+document.getElementById('allBtn').onclick=function(){
+  allOpen=!allOpen;
+  document.getElementById('allNotes').hidden=!allOpen;
+  if(allOpen)renderAll();
+};
 
 var COLS=['nom','type','client','statut','avancement','prochaine','supabase','repos','notes'];
 function csvCell(v){v=v==null?'':String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}

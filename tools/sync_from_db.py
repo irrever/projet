@@ -55,6 +55,7 @@ def main():
             'repos': depots(d.get('github', '')),
             'notes': d.get('notes', ''),
         })
+        nouveau['journal'] = d.get('journal', [])
         if d.get('maintenance'):
             nouveau['maintenance'] = d['maintenance']
         else:

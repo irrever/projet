@@ -9,8 +9,12 @@
     "avancement": 100,
     "prochaine": "Décider de la mise en ligne réelle.",
     "supabase": "",
-    "repos": [],
-    "notes": "Prête. Version commerciale de l'application de paiement lié aux cartes cadeaux. La mise en ligne réelle reste à décider : le vrai projet est derrière."
+    "repos": [
+      "c-kdo-test",
+      "c-kdo-ios"
+    ],
+    "notes": "Prête. Version commerciale de l'application de paiement lié aux cartes cadeaux. La mise en ligne réelle reste à décider : le vrai projet est derrière.",
+    "journal": []
   },
   {
     "id": "c-kdo",
@@ -25,7 +29,8 @@
     "repos": [
       "c-kdo-ios"
     ],
-    "notes": "À compléter"
+    "notes": "À compléter",
+    "journal": []
   },
   {
     "id": "cse-cerp",
@@ -40,7 +45,8 @@
     "repos": [
       "cse-cerp"
     ],
-    "notes": "Projet finalisé avec une entreprise. Utilisée sur le téléphone comme une application."
+    "notes": "Projet finalisé avec une entreprise. Utilisée sur le téléphone comme une application.",
+    "journal": []
   },
   {
     "id": "pli-scelle",
@@ -56,7 +62,8 @@
       "pli-scelle",
       "pli-scelle-ios"
     ],
-    "notes": "Sur l'App Store, pas encore ouverte au public. Utilisée sur le téléphone comme une application."
+    "notes": "Sur l'App Store, pas encore ouverte au public. Utilisée sur le téléphone comme une application.",
+    "journal": []
   },
   {
     "id": "seven-oils",
@@ -69,7 +76,8 @@
     "prochaine": "",
     "supabase": "",
     "repos": [],
-    "notes": "Traduction allemande en cours"
+    "notes": "Traduction allemande en cours",
+    "journal": []
   },
   {
     "id": "le-dernier-mot",
@@ -82,7 +90,8 @@
     "prochaine": "",
     "supabase": "",
     "repos": [],
-    "notes": "À compléter"
+    "notes": "À compléter",
+    "journal": []
   },
   {
     "id": "lotofoot",
@@ -97,7 +106,8 @@
     "repos": [
       "lotofoot"
     ],
-    "notes": "Projet personnel, testé pour voir ce que ça donne."
+    "notes": "Projet personnel, testé pour voir ce que ça donne.",
+    "journal": []
   },
   {
     "id": "quinte-pronostics",
@@ -112,6 +122,7 @@
     "repos": [
       "quinte-pronostics"
     ],
-    "notes": "Projet personnel, analysé et testé pour voir ce que ça donne."
+    "notes": "Projet personnel, analysé et testé pour voir ce que ça donne.",
+    "journal": []
   }
 ]
