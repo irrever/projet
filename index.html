@@ -52,7 +52,7 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 <div id="home">
   <h1>Projet</h1>
   <div class="sub" id="updated">Chargement…</div>
-  <div class="tools"><button id="allBtn">Toutes les notes</button><button id="rawBtn">Données brutes</button><button id="csvBtn">Exporter</button></div>
+  <div class="tools"><a class="openbtn" href="https://claude.ai/artifact/NR9oFCa38n8FQvUPJfycaG" target="_blank" rel="noopener">Modifier les projets ↗</a> <button id="allBtn">Toutes les notes</button><button id="rawBtn">Données brutes</button><button id="csvBtn">Exporter</button></div>
   <div id="rawBox" class="box" hidden><textarea id="rawText" readonly></textarea><button id="rawCopy">Copier</button><span class="copied" id="rawMsg"></span></div>
   <div id="csvBox" class="box" hidden><div class="meta">Copiez ce texte pour le transférer dans un tableur ou l'envoyer pour mise à jour.</div><textarea id="csvText" readonly></textarea><button id="csvCopy">Copier</button><span class="copied" id="csvMsg"></span></div>
   <div id="allNotes" hidden></div>
@@ -126,16 +126,19 @@ function showDetail(p){
   t.append(pills);
   head.append(t);
   detail.append(head);
+  var opens=el('div','opens');
+  var edit=el('a','openbtn','Modifier ce projet dans Claude ↗');
+  edit.href='https://claude.ai/artifact/NR9oFCa38n8FQvUPJfycaG';edit.target='_blank';edit.rel='noopener';
+  opens.append(edit);
   if((p.repos||[]).length){
-    var opens=el('div','opens');
     p.repos.forEach(function(r){
       var a=el('a','openbtn','Ouvrir '+r+' ↗');
       a.href='https://github.com/irrever/'+encodeURIComponent(r);
       a.target='_blank';a.rel='noopener';
       opens.append(a);
     });
-    detail.append(opens);
   }
+  detail.append(opens);
   var tr=el('div','track');
   var f=el('div','fill');f.style.width=pct(p.avancement)+'%';
   tr.append(f);
