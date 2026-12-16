@@ -38,6 +38,9 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .opens{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .openbtn{display:inline-block;padding:8px 12px;border:0.5px solid #b3b3b3;border-radius:8px;background:#fff;color:#185FA5;text-decoration:none;font-size:14px}
 .note{margin:0 0 12px;padding:10px 0;border-bottom:0.5px solid #E5E5E5}
+.jnote{background:#FAEEDA;color:#412402;border-radius:12px;padding:10px 12px;margin:8px 0}
+.jnote .jwhen{font-size:12px;font-weight:500;color:#633806;margin-bottom:2px}
+.jnote .jtext{font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .note .when{font-size:12px;color:#878787;margin-bottom:2px}
 .note .who{font-size:14px;font-weight:500;color:#185FA5;text-decoration:none}
 .tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
@@ -144,17 +147,18 @@ function showDetail(p){
   tr.append(f);
   detail.append(tr);
   detail.append(el('div','meta',pct(p.avancement)+' % d\'avancement'));
-  if(p.prochaine){detail.append(el('div','section','Prochaine étape'));detail.append(el('div','field',p.prochaine));}
-  if(p.notes){detail.append(el('div','section','Notes'));detail.append(el('div','field',p.notes));}
   if((p.journal||[]).length){
     detail.append(el('div','section','Journal de notes'));
     p.journal.slice().sort(function(a,b){return a.date<b.date?1:-1;}).forEach(function(n){
-      var row=el('div','note');
-      row.append(el('div','when',fmtStamp(n.date)));
-      row.append(el('div','field',n.texte));
-      detail.append(row);
+      var jn=el('div','jnote');
+      jn.append(el('div','jwhen',fmtStamp(n.date)));
+      jn.append(el('div','jtext',n.texte));
+      detail.append(jn);
     });
   }
+  if(p.prochaine){detail.append(el('div','section','Prochaine étape'));detail.append(el('div','field',p.prochaine));}
+  if(p.notes){detail.append(el('div','section','Notes'));detail.append(el('div','field',p.notes));}
+
   if(p.supabase){detail.append(el('div','section','Base de données (Supabase)'));detail.append(el('div','field',p.supabase));}
   if(p.maintenance){detail.append(el('div','section','Maintenance demandée'));detail.append(el('div','field',p.maintenance));}
   detail.append(el('div','section','Dépôts GitHub'));
@@ -191,6 +195,13 @@ function card(p){
   tr.append(f);
   c.append(tr);
   c.append(el('div','meta',pct(p.avancement)+' %'+(p.prochaine?' · Prochaine étape : '+p.prochaine:'')));
+  if((p.journal||[]).length){
+    var last=p.journal.slice().sort(function(a,b){return a.date<b.date?1:-1;})[0];
+    var jc=el('div','jnote');
+    jc.append(el('div','jwhen','Dernière note · '+fmtStamp(last.date)));
+    jc.append(el('div','jtext',last.texte));
+    c.append(jc);
+  }
   (p.repos||[]).forEach(function(r){c.append(repoBlock(r));});
   return c;
 }
