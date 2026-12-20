@@ -49,6 +49,10 @@
     "notes": "Projet finalisé avec une entreprise. Utilisée sur le téléphone comme une application.",
     "journal": [
       {
+        "date": "2026-12-20T11:41:11.791Z",
+        "texte": "Bouton Webplace en ligne, version espace-cse-v1-95 (commit 66306b9)"
+      },
+      {
         "date": "2026-12-16T09:46:59.496Z",
         "texte": "Finaliser les conditions générales"
       },
