@@ -118,7 +118,7 @@
     "type": "Personnel",
     "client": "",
     "statut": "En ligne",
-    "avancement": 100,
+    "avancement": 99,
     "prochaine": "",
     "supabase": "",
     "repos": [
