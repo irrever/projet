@@ -5,41 +5,66 @@
     "icone": "icones/chat-kdo.png",
     "type": "",
     "client": "",
-    "statut": "Idée",
-    "avancement": 0,
-    "prochaine": "",
+    "statut": "En pause",
+    "avancement": 100,
+    "prochaine": "Décider de la mise en ligne réelle.",
     "supabase": "",
-    "repos": [],
-    "notes": "",
+    "repos": [
+      "c-kdo-test",
+      "c-kdo-ios"
+    ],
+    "notes": "Prête. Version commerciale de l'application de paiement lié aux cartes cadeaux. La mise en ligne réelle reste à décider : le vrai projet est derrière.",
     "journal": []
   },
   {
     "id": "c-kdo",
     "nom": "c.kdo",
     "icone": "icones/c-kdo.svg",
-    "type": "",
+    "type": "Professionnel",
     "client": "",
-    "statut": "Idée",
-    "avancement": 0,
+    "statut": "En développement",
+    "avancement": 77,
     "prochaine": "",
     "supabase": "",
-    "repos": [],
-    "notes": "",
+    "repos": [
+      "c-kdo-test",
+      "c-kdo-ios"
+    ],
+    "notes": "À compléter",
     "journal": []
   },
   {
     "id": "cse-cerp",
     "nom": "CSE CERP",
     "icone": "icones/cse-cerp.png",
-    "type": "",
+    "type": "Professionnel",
     "client": "",
-    "statut": "Idée",
-    "avancement": 0,
-    "prochaine": "",
+    "statut": "En développement",
+    "avancement": 90,
+    "prochaine": "Mise en route de l'application et accords de l'entreprise",
     "supabase": "",
-    "repos": [],
-    "notes": "",
-    "journal": []
+    "repos": [
+      "cse-cerp"
+    ],
+    "notes": "Projet finalisé avec une entreprise. Utilisée sur le téléphone comme une application.",
+    "journal": [
+      {
+        "date": "2026-12-20T11:41:11.791Z",
+        "texte": "Bouton Webplace en ligne, version espace-cse-v1-95 (commit 66306b9)"
+      },
+      {
+        "date": "2026-12-16T09:46:59.496Z",
+        "texte": "Finaliser les conditions générales"
+      },
+      {
+        "date": "2026-12-16T09:04:33.643Z",
+        "texte": "En attente de la liste du personnel"
+      },
+      {
+        "date": "2026-12-16T09:01:20.043Z",
+        "texte": "En attente de la liste du personnel"
+      }
+    ]
   },
   {
     "id": "pli-scelle",
@@ -47,12 +72,15 @@
     "icone": "icones/pli-scelle.png",
     "type": "",
     "client": "",
-    "statut": "Idée",
-    "avancement": 0,
-    "prochaine": "",
+    "statut": "Relecture",
+    "avancement": 99,
+    "prochaine": "Recevoir l'attestation gouvernementale, puis mettre en ligne en un clic (app validée, prête à publier).",
     "supabase": "",
-    "repos": [],
-    "notes": "",
+    "repos": [
+      "pli-scelle",
+      "pli-scelle-ios"
+    ],
+    "notes": "Sur l'App Store, pas encore ouverte au public. Utilisée sur le téléphone comme une application.",
     "journal": []
   },
   {
@@ -61,54 +89,58 @@
     "icone": "icones/seven-oils.svg",
     "type": "",
     "client": "",
-    "statut": "Idée",
+    "statut": "En développement",
     "avancement": 0,
     "prochaine": "",
     "supabase": "",
     "repos": [],
-    "notes": "",
+    "notes": "Traduction allemande en cours",
     "journal": []
   },
   {
     "id": "le-dernier-mot",
     "nom": "Le dernier mot",
     "icone": "icones/le-dernier-mot.svg",
-    "type": "",
-    "client": "",
-    "statut": "Idée",
-    "avancement": 0,
+    "type": "Professionnel",
+    "client": "amazone",
+    "statut": "En ligne",
+    "avancement": 100,
     "prochaine": "",
     "supabase": "",
     "repos": [],
-    "notes": "",
+    "notes": "À compléter",
     "journal": []
   },
   {
     "id": "lotofoot",
     "nom": "Lotofoot",
     "icone": "icones/lotofoot.svg",
-    "type": "",
+    "type": "Personnel",
     "client": "",
-    "statut": "Idée",
-    "avancement": 0,
+    "statut": "En ligne",
+    "avancement": 100,
     "prochaine": "",
     "supabase": "",
-    "repos": [],
-    "notes": "",
+    "repos": [
+      "lotofoot"
+    ],
+    "notes": "Projet personnel, testé pour voir ce que ça donne.",
     "journal": []
   },
   {
     "id": "quinte-pronostics",
     "nom": "Quinte pronostics",
     "icone": "icones/quinte-pronostics.svg",
-    "type": "",
+    "type": "Personnel",
     "client": "",
-    "statut": "Idée",
-    "avancement": 0,
+    "statut": "En ligne",
+    "avancement": 100,
     "prochaine": "",
     "supabase": "",
-    "repos": [],
-    "notes": "",
+    "repos": [
+      "quinte-pronostics"
+    ],
+    "notes": "Projet personnel, analysé et testé pour voir ce que ça donne.",
     "journal": []
   }
 ]
